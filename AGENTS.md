@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Keep protected list screens under the client-only authenticated layout; browser-persisted sessions cannot be read during SSR.
+- Use the generated browser client through lib/supabase and TanStack Query for owner-scoped list/item CRUD; database RLS is the security boundary.
+- Keep validation schemas shared by forms and tests; database constraints independently enforce content limits.
