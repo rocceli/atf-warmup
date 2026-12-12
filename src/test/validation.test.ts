@@ -33,4 +33,9 @@ describe("safeRedirect", () => {
     expect(safeRedirect("//evil.com")).toBeUndefined();
     expect(safeRedirect("https://evil.com")).toBeUndefined();
   });
+  it("rejects paths that browsers normalize into external redirects", () => {
+    expect(safeRedirect("/\t/evil.com")).toBeUndefined();
+    expect(safeRedirect("/\\evil.com")).toBeUndefined();
+    expect(safeRedirect("/lists?sort=open")).toBe("/lists?sort=open");
+  });
 });

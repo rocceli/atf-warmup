@@ -12,7 +12,14 @@ import { sortItems, useAddItem, useDeleteItem, useEditItem, useItems, useToggleI
 import { ITEM_TEXT_MAX, itemTextSchema } from "@/lib/validation";
 
 export const Route = createFileRoute("/_authenticated/lists/$listId")({
-  head: () => ({ meta: [{ title: "List — Tickly" }, { name: "description", content: "Your to-do items." }] }),
+  head: () => ({ meta: [
+    { title: "Your to-do items — Tickly" },
+    { name: "description", content: "Add, edit, and tick off items in your private Tickly list." },
+    { property: "og:title", content: "Your to-do items — Tickly" },
+    { property: "og:description", content: "Add, edit, and tick off items in your private Tickly list." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: ListPage,
 });
 
@@ -55,7 +62,7 @@ function ListPage() {
         <div className="mt-1.5 flex gap-2">
           <Input id="new-item" className="h-11" placeholder="What needs doing?" maxLength={ITEM_TEXT_MAX} value={text}
             onChange={(e) => { setText(e.target.value); setError(null); }} aria-invalid={!!error} />
-          <Button type="submit" className="h-11"><Plus aria-hidden="true" />Add</Button>
+          <Button type="submit" className="h-11" disabled={add.isPending}><Plus aria-hidden="true" />Add</Button>
         </div>
         {error && <p className="mt-1 text-sm text-destructive">{error}</p>}
       </form>

@@ -152,7 +152,29 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    letter-spacing: 0;
   }
+
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+:root {
+  --primary: oklch(0.44 0.12 164);
+  --primary-foreground: oklch(0.99 0 0);
+  --foreground: oklch(0.23 0.01 260);
+  --muted-foreground: oklch(0.48 0.015 260);
+  --ring: oklch(0.44 0.12 164);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.76 0.13 164);
+  --primary-foreground: oklch(0.2 0.025 164);
+  --ring: oklch(0.76 0.13 164);
 }
 
 @utility shadow-soft {

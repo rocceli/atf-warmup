@@ -11,7 +11,14 @@ import { useCreateList, useDeleteList, useLists, useRenameList } from "@/hooks/u
 import { LIST_NAME_MAX, listNameSchema } from "@/lib/validation";
 
 export const Route = createFileRoute("/_authenticated/lists/")({
-  head: () => ({ meta: [{ title: "Your lists — Tickly" }, { name: "description", content: "All your to-do lists." }] }),
+  head: () => ({ meta: [
+    { title: "Your lists — Tickly" },
+    { name: "description", content: "Manage your private to-do lists and see what's still open." },
+    { property: "og:title", content: "Your lists — Tickly" },
+    { property: "og:description", content: "Manage your private to-do lists and see what's still open." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: ListsPage,
 });
 

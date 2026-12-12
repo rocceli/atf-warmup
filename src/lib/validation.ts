@@ -53,7 +53,7 @@ export function fieldErrors<K extends string>(error: z.ZodError): FieldErrors<K>
 
 /** Only allow same-origin relative paths as post-login targets. */
 export function safeRedirect(value: unknown): string | undefined {
-  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !value.startsWith("/\\")
+  return typeof value === "string" && value.startsWith("/") && !value.startsWith("//") && !/[\\\u0000-\u0020\u007f]/.test(value)
     ? value
     : undefined;
 }
